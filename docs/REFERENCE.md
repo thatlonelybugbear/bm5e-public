@@ -222,7 +222,7 @@ The tray initially shows only Apply. After an application is recorded, Apply/App
 
 ### Midi-QOL Compatibility
 
-These integration points were checked against the installed Midi-QOL 14.6.4 source and dnd5e 6.0.6. Source inspection and mocked tests do not establish compatibility with every Midi-QOL configuration or workflow.
+For Midi-QOL 14.6.4 source and dnd5e 6.0.6.
 
 - **Card ownership:** BM5E bypasses its combined/compact attack layout and automatic damage rolling whenever Midi-QOL is active. No Midi setting currently hands its workflow to BM5E's combined cards. BM5E's native-tray Restore and Remove controls are not replacements for Midi's damage-card controls.
 - **Mutable damage calculation:** when enabled, BM5E has a Midi-specific calculation path and finalizes its context through `midi-qol.dnd5eCalculateDamage`. This includes healing handling; it is not a blanket guarantee for every damage automation or third-party calculation override.
