@@ -2,7 +2,7 @@
 
 This reference covers detailed behavior, configuration keys, formulas, and integration hooks. Start with the [user guide](../README.md) for everyday setup and use.
 
-Requires Foundry VTT 14.367+ (v14), D&D5e 6.1.0 and libWrapper. Verified with Foundry 14.370.
+Requires Foundry VTT 14.367+ (v14), D&D5e 6.1.0+ and libWrapper. Verified with Foundry 14.371 and D&D5e 6.1.2.
 
 ## Table of Contents
 
@@ -174,7 +174,7 @@ await effect.setFlag('bm5e', 'resilience', {
 - `@bm5e.damageDealt.total` is the resolved damage total after defenses and damage reductions, before temporary HP absorption and before capping damage at the actor's remaining HP. The DC accepts a number or a deterministic formula using recipient roll data and the existing BM5E damage context, including per-type values such as `@bm5e.damageDealt.fire`. `damageApplied` is unavailable because the save resolves before application.
 - Critical hits and instant-death damage are eligible unless explicitly excluded. `excludedDamageTypes` skips an application containing positive damage of any listed type, such as `radiant`.
 - If several configurations qualify, the first active effect's eligible configuration is used, followed by the actor flag as a fallback. A failed save does not try another protection. Each recipient resolves independently.
-- Save rerolls update the message but do not retroactively revise damage already applied. Resilience uses the existing mutable damage path, including Midi-QOL finalization; runtime testing with the installed Midi-QOL version is recommended.
+- Save rerolls update the message but do not retroactively revise damage already applied. Resilience uses the mutable damage calculation path. See [Midi-QOL compatibility](#midi-qol-compatibility) for its scope.
 
 For continuous distribution, configure the source activity's template as an **Emanation** and add the system's **Apply Active Effect** behavior, selecting the configured effect. Use the activity to place its token-attached Region. The native behavior applies the effect on entry and removes its own effect on exit, using native disposition, size, and creature-type filters. Foundry handles Region membership and elevation. BM5E adds no range checks or recipient filters. The recipient effect retains its Resilience flag because the native behavior copies the source effect data. A benefit that persists after leaving the area should instead use an ordinary timed effect.
 
@@ -220,9 +220,41 @@ The usage card's Effects tray changes APPLY to APPLIED when effects are applied.
 
 The tray initially shows only Apply. After an application is recorded, Apply/Applied and Remove/Removed share one row, matching the damage tray.
 
+### Respond to a d20 roll
+
+On a feature’s **BM5E Activation Trigger**, choose **d20 roll response**. To make a natural 1 count as a 10, choose **Replace the d20 result**, select attack, ability check, and saving throw, compare **d20 result = 1**, and set the replacement face to **10**. BM5E changes the kept result after advantage or disadvantage is resolved and before D&D5e publishes the result. Other dice and modifiers carry through. Ability checks include skill and tool checks. This trigger runs on native D&D5e rolls with Midi-QOL disabled.
+
+Use **Abilities** to match the ability actually rolled, such as Dexterity saves. Use **Skills** to limit eligible checks to skills such as Stealth. Skill selection applies only to checks. When both filters apply, the roll must match both. You can also compare the total, filter by a known provisional outcome, or ask the roller before replacing the die. For one use per short or long rest, set the feature activity or item to one use and choose its recovery period. On the trigger activity’s **Consumption** tab, add **Activity Uses** or **Item Uses** as appropriate. The replacement spends the configured resources when accepted. **Counts as a reaction** also uses BM5E’s reaction tracking.
+
+With **Ask before changing the result** enabled, **Show in prompt** controls what the roller sees before the result posts. Hide the roll and outcome, show the d20 result and total, or show those numbers and the provisional outcome when known. A check without a DC has no known outcome. The prompt also shows remaining uses for each item or activity that the response consumes. Eligibility filters still run before the prompt, so the appearance of a prompt can reveal that its filters matched.
+
+Choose **Reroll the d20** to roll one new die in place of the previously kept die. Advantage and disadvantage select again from the new die and the other original dice. For example, with advantage on 17 and 8, rerolling the 17 into a 4 makes the 8 count. Bonus dice keep their original results.
+
+Module integrations can read the original and revised results from `roll.options.bm5e.reroll` or listen for `bm5e.rollResponse`. The same metadata is recorded by roll index under `flags.bm5e.rollResponses` on the chat message. BM5E trigger conditions can read `bm5e.reroll` when they have the revised roll. For a reroll, `rerolled` is the fresh die face and `current.rolled` is the final kept face. In both the original and revised snapshots, `success` is `true` for a hit or success, `false` for a miss or failure, and `null` when the outcome is unknown, such as a check without a DC.
+
+### Move an existing effect
+
+Use the native D&D5e Effects tray with Midi-QOL disabled.
+
+1. Link the same item Active Effect to the spell’s original activity and its follow-up.
+2. On the follow-up, open **Effect → Applied Effects → Additional Settings** under the linked effect.
+3. Choose which options to enable:
+
+   - **Keep original duration and spell level** carries the original expiry and scaling to the new target.
+   - **Remove effect from previous target** transfers the effect. It reveals **Require previous target at 0 HP**.
+   - **Scale this follow-up using the original cast** also uses the original spell scaling for follow-up rolls. The follow-up must spend no spell slot and start no new concentration. If several casts qualify, choose one before rolling.
+
+4. Use the follow-up and apply its effect to one target through the Effects tray. If several source effects qualify, choose which one to use.
+
+The new effect shares the original concentration. If you move the effect with **Keep original duration and spell level** off, the follow-up sets its duration and scaling. Normal activity costs and Effects tray permissions apply. An active GM can remove the effect from the old target when the player lacks permission.
+
+For 2024 *Hunter’s Mark*, enable **Keep original duration and spell level**, **Remove effect from previous target**, and **Require previous target at 0 HP** on **Move Mark**. Leave them off on **Mark Creature**. **Move Mark** has no roll of its own, so it can keep the mark’s spell level without configuring follow-up roll scaling.
+
+For a follow-up against an already affected creature, such as **Bonus Mark Damage**, use **Remember cast level (BM5e)** under **Activation → Consumption**. Target one creature that still has an effect from your concentration on this spell. The activity uses the newest qualifying cast’s level without spending another spell slot. Other costs still apply.
+
 ### Midi-QOL Compatibility
 
-For Midi-QOL 14.6.4 source and dnd5e 6.0.6.
+These notes apply when Midi-QOL is enabled alongside a supported D&D5e version. BM5E 14.612.1 requires D&D5e 6.1.0 or later.
 
 - **Card ownership:** BM5E bypasses its combined/compact attack layout and automatic damage rolling whenever Midi-QOL is active. No Midi setting currently hands its workflow to BM5E's combined cards. BM5E's native-tray Restore and Remove controls are not replacements for Midi's damage-card controls.
 - **Mutable damage calculation:** when enabled, BM5E has a Midi-specific calculation path and finalizes its context through `midi-qol.dnd5eCalculateDamage`. This includes healing handling; it is not a blanket guarantee for every damage automation or third-party calculation override.
@@ -286,6 +318,8 @@ Open the trigger editor from the activity's Activation Cost controls, then confi
 
 For temporary immunity after a successful save, create a timed immunity AE with a `system.traits.ci.custom` change naming the protected effect. Add a Utility activity on the feature's actor, set its activation to BM5E Triggers, select **Saving throw succeeds**, watch targets saving against this actor's activity, and filter **Source Activities** to the original save activity. Enable **Apply Effect** and link the immunity AE. Enable **Auto Roll** and **Bypass use dialog** if the response should run automatically. The D&D5e system handles suppression of matching effects; this does not prevent later save prompts or other damage.
 
+Enable **Ends with source concentration** under **Apply Effect** when the effect should end with the spell that prompted the save. The caster must still be concentrating on that specific cast. Leave it off for effects with their own lifetime, such as temporary immunity.
+
 - **Heals**: outgoing healing triggers on the healer and can automatically target the recipient. **Healed** triggers on the recipient. Healing Types applies to both; Damages remains outgoing damage only.
 - **Offer in chat**: available for **About to be hit** triggers. Enabled by default, including existing activities. Disable it to hide the response button; manual activity use remains available.
 - **About to be hit**: with **Offer in chat** enabled, offers a manual AC reaction on a native attack card for each eligible owned target that was hit. Offers last one minute from the attack roll and end when another attack is rolled, whichever happens first. Pending reaction dialogs close at that point, and expired uses are blocked before resource consumption. This event always counts as a reaction. Configure the activity's **AC bonus for this attack**, a nonnegative deterministic number or formula using that activity's roll data. This is a minimum increase for the triggering attack; any prepared AC increase from the applied effects counts toward it rather than stacking with it. Set it to `0` to rely entirely on the effects' AC increase. It uses the normal casting/configuration dialog and consumption, and records Reaction Used in combat. It does not automatically roll the reaction or redirect its target to the attacker.
@@ -297,7 +331,7 @@ For temporary immunity after a successful save, create a timed immunity AE with 
 - **Damage Types** or **Healing Types**: optional type filters for the corresponding events, including damage-type filtering on attack events.
 - **Exclude Damage Types**: optional veto for Damaged, Damages, Attacked, and Attacks. Any excluded type present suppresses the entire trigger, even when another type matches Damage Types. Damage events use resolved damage types; attack events use the activity's configured damage types. Disabling this filter preserves its choices. Healing events are unaffected.
 - **Source Item Types**: an optional filter for the item that produced a damage, healing, or attack event.
-- **Automatically target the other creature**: receiver events target the source creature, source events target the affected creature, and Movement or In Range targets the triggering token.
+- **Automatically target the other creature**: receiver events target the source creature, source events target the affected creature, and Movement or In Range targets the triggering token. An activity whose effective target is **Self** targets its owner, including when the activity overrides its item’s target.
 - **Counts as a reaction**: requires an unused reaction in combat and records Reaction Used after successful use. Disable for free responses. Until explicitly configured, existing triggers keep their previous behavior: About to be hit and triggers on Reaction items count as reactions. Other triggers do not.
 - **Bypass use dialog**: skips the activity use dialog. Spells require resources for their default casting configuration; BM5e does not automatically spend a higher-level slot. Leave this disabled to offer the trigger when an eligible higher slot is available and choose the slot in the dialog.
 - **Automatically roll activity**: immediately uses the activity after creating its Triggered chat message. When disabled, the message waits for user input.
@@ -336,11 +370,11 @@ Existing expressions using legacy aliases such as `actor`, `opponent`, `attack`,
 - Use `opponentActor.abilities.int.value > 4 && distance <= 30` to check the acting creature's counterpart. Distance requires both tokens in the same scene and never picks an arbitrary active token.
 - Use `d20Result === 1` for the kept natural d20 on an attack or saving throw. Discarded advantage/disadvantage dice are excluded. Damage triggers also receive `hasAdvantage`, `hasDisadvantage` and d20 results when their damage message identifies exactly one associated attack row. Direct damage and ambiguous associations have no attack-roll context; conditions requiring it do not pass.
 - Use `ammunitionName === 'Arrow +3'` or `ammunition.identifier === 'arrow-3'` for the ammunition used by an attack. Ammunition fields use flattened AC5e data and retain the native saved copy when the last piece was consumed. Damage events use the associated attack's ammunition when that association identifies one attack message; missing or ambiguous ammunition does not pass an ammunition-dependent condition.
-- `item` keeps BM5e's document fields and also exposes AC5e item data. Use `itemType` for AC5e's item-type checks or `bm5e.item.type` for the document type.
+- `item` exposes AC5e item data alongside BM5e's document fields. Use `itemType === "spell"` or `item.type.document === "spell"` to check the item type. If an existing condition compares `item.type` directly to a string, switch it to `itemType`. `bm5e.item.type` is also available as a document type string.
 - With AC5e's suggestion availability support, fields unsupported by the selected trigger event appear disabled with an explanatory tooltip. Fields depending on runtime circumstances, such as an opponent or two scene tokens, remain selectable. Existing expressions are preserved; accessing unavailable data prevents the condition from passing, even when negated.
 - Attack conditions use the recorded ability, mastery, modifier, proficiency and AC5e optional selections when available. Linked damage can use the exact associated attack's roll metadata. Missing recorded mastery or advantage source states are unavailable rather than inferred from current item defaults.
 - `damageTypes` describes the activity's unambiguous damage types on attack events and the event's damage types on damage/healing events. `defaultDamageType` uses recorded damage metadata or an unambiguous activity default before damage is rolled. An unresolved choice of damage types is unavailable.
-- Movement and In Range use their own event context. They do not supply an invented attack or saving throw. Effect-origin and aura-specific fields from AC5e Active Effects are unavailable here.
+- Movement and In Range use their own event context. They do not supply an invented attack or saving throw. Use the aura attack events for distances measured from the aura owner. Effect-origin fields are reserved for AC5e Active Effect conditions.
 - AC5e versions without the evaluation API retain the original BM5e-only condition data. AC5e roll fields require an actual relevant roll and visibility requires both tokens in the same scene.
 
 For a Shield-style reaction, set the Item to Reaction, its casting activity to BM5E Triggers, the event to **About to be hit**, and the AC bonus to `5`. Keep native spell-slot/resource consumption on the casting activity. After an attack hits, the defender's owner or a GM can click the shield button on its attack card (including an embedded attack summary). After successful casting, BM5E automatically applies all effects listed on that cast's usage message to the defender through native effect preparation. That retains native scaling, duration, origin, and existing-effect refresh behavior. The defender's resulting AC increase counts toward the configured attack bonus, preventing a Shield effect and a configured `5` from becoming `+10`. The resulting bonus updates only that defender's recorded AC on that attack; native hit/miss evaluation and linked card/application outcomes refresh. It preserves other targets, attack totals, cover already included in the recorded AC, and natural critical hits. The automatically applied effects persist according to their configured duration and also cover subsequent attacks. Applications are recorded for the casting card's existing Remove Applied Effects control. Only effects applicable to that cast are applied; additional protections such as against Magic Missile depend on the configured effects.
@@ -348,6 +382,8 @@ For a Shield-style reaction, set the Item to Reaction, its casting activity to B
 These buttons follow the native Legendary Resistance pattern: eligibility is checked on display and revalidated on use, the button is disabled during its action, and the result is persisted on the relevant message. A defender player keeps their normal casting dialog; an active GM validates changes to another user's attack message. Cancellations do not spend a reaction or change the attack. Competing requests for one defender and updates by different defenders are serialized. If the attack is rerolled or its target changes while the reaction is being cast, BM5E leaves the changed attack alone; inspect the reaction's casting card/resources rather than assuming its completed use was undone. React before applying damage: existing HP loss is not reversed. This initial integration supports native D&D5e single-roll attack messages and is disabled with Midi-QOL.
 
 **In Range** runs the configured activity for creatures in a native Region. Add the In Range area behavior to the activity that places the template, and select its **Triggered Activity** from the same Item. Select source or in-range token turn starts and ends, token movement, or Region movement, set the triggers allowed for each token per turn, filter by creature size or type, and optionally include the source token. **On Creation** batches eligible creatures into one trigger and activity use while recording each creature's allowance. Source turn events process eligible Region members; token turn and movement events process only their triggering creature. All events share each creature's per-turn allowance. The template defines the area, and the triggered activity's Affects choice supplies the ally or enemy filter. Triggered spell activities retain the original cast's level. **Token Moves In/Out/Within** use native `TOKEN_MOVE_IN`/`TOKEN_MOVE_OUT`/`TOKEN_MOVE_WITHIN` events. Native Within includes movement toward an exit and excludes initial entry. **Region Moves Onto Token/Away From Token** use native `REGION_BOUNDARY` events and containment changes when the Region is translated, including attached emanation movement. Creation, resizing, Level/elevation changes, visibility changes, and wall-constraint refreshes do not count as Region movement. Native Apply Active Effect behavior remains independent of BM5E trigger limits.
+
+Enable **Remove applied effects when the target leaves** on an In Range behavior to remove effects applied through its follow-up card’s native effect tray when that token leaves or when the region is removed. Each behavior tracks its own applications. Leave the setting off for effects with independent removal rules, such as Web’s Restrained effect.
 
 **Triggers per Token/Turn** is shared across the selected timings during each combat turn, including encounters not linked to a scene. Creating a trigger offer uses that allowance even if the activity is not used. Outside combat, this per-turn limit does not apply.
 
@@ -364,6 +400,20 @@ Triggers respond to native D&D5e damage application and direct Actor HP updates 
 Movement triggers expose the completed movement distance as `@bm5e.distanceTraveled`, the scene's grid distance as `@bm5e.gridDistance`, and the floored number of grid intervals moved as `@bm5e.gridDistanceTraveled`. Distance values use the scene's units and include all completed movement segments. For example, `(@bm5e.gridDistanceTraveled)d4` rolls one d4 per complete grid interval moved.
 
 **Is Moved (Forced)** additionally requires the movement update option `{ bm5eMovementSource: 'forced' }`. Ordinary movement does not fire it. Without active BAA5E, the event is hidden for new configurations, existing Is Moved (Forced) selections are disabled and preserved, and no Forced Movement trigger fires.
+
+### Respond to an attack near an aura
+
+On the activity that places the area, add **Respond to Attack (BM5e)** and link an Attack or Save activity on the same item. On the linked activity, choose **Attack Rolled Near Aura Owner** to include misses, or **Attack Hits Near Aura Owner** to respond only to hits. Choose **Attacker** or **Creature Attacked** as the response target. Turn on **Use response automatically** to use the activity immediately, or leave it off to offer the response in chat.
+
+The trigger requires an enabled AC5e condition. To respond to a melee hit within 5 feet of the aura owner, use:
+
+```js
+(actionType.mwak || actionType.msak)
+  && auraActorToOpponentDistanceAvailable
+  && auraActorToOpponentDistance <= 5
+```
+
+For distance to the attacker, use `auraActorToRollingActorDistanceAvailable` and `auraActorToRollingActorDistance` instead. Distances use the token that placed the aura.
 
 ### Damage Trigger Values
 
@@ -403,7 +453,13 @@ For **About to be hit**, **Show in chat** places the reaction button directly on
 
 Updates also automatically retain spell preparation method, source item, component supply, identification state, container currency, current equipment HP and assigned crew where the source supports those fields. Other source rules (including component cost, maximum HP and maximum crew) still update.
 
+**Items (BM5e)** includes the SRD 5.2 version of *Hunter’s Mark* with **Move Mark** configured. **Update from Compendium (BM5e)** adds that configuration to copies from either SRD 5.2 or the 2024 Player’s Handbook and retains their source links. The update reads the original compendium entry. When the Player’s Handbook is inactive, D&D5e redirects that source to SRD 5.2. A GM can use **Update Sourced Items (BM5e)** on the BM5E *Hunter’s Mark* entry to update copies from both sources.
+
+The bundled *Hunter’s Mark* adapts material from the System Reference Document 5.2 by Wizards of the Coast LLC, licensed under Creative Commons Attribution 4.0 International. [SRD 5.2](https://www.dndbeyond.com/srd) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode)
+
 For GMs, **Update Sourced Items (BM5e)** is also available on an Item compendium in the Compendium directory and on an individual Item inside it. The pack action updates existing world and actor items sourced from that pack; the entry action updates existing copies of that source item. These actions do not import missing items or modify compendium contents. One confirmation shows the number of matched items, followed by a completion summary.
+
+Enable **Include matching PHB and SRD 5.2 copies** to add the equivalent copies to a bulk update. The checkbox appears when there are additional copies to update. BM5E matches the item ID and type in the corresponding packs. Each copy keeps its source link and updates from its own compendium, with D&D5e’s usual SRD fallback for an inactive Player’s Handbook. Scripts can opt in with `includeEquivalentSources: true` when calling `updateItemsFromCompendium`.
 
 Updates reset local customizations to the source version. Optional preservation choices retain the existing name (`preserve.name`), image (`preserve.img`) and description (`preserve.description`). Item/activity flags, activities and other effect rules reset. The preservation checkbox (`preserve.effectChanges`) retains existing Active Effect world/module flag data (including flag-only Resilience configuration) and change rows targeting `flags.world.*` or `flags.<moduleId>.*`, excluding `flags.dnd5e.*` and `flags.core.*`. An additional checkbox (`preserve.activeModulesOnly`) limits module rows to currently enabled modules; world rows always qualify. Effect enabled/disabled status does not determine eligibility. Both options default to false and work with `confirm: false`. Selecting `activeModulesOnly` also enables preservation on its own. The `ac5e` namespace is associated with the `automated-conditions-5e` module ID.
 
@@ -646,6 +702,17 @@ BM5E extends dnd5e enchantment activity cards so the user can choose a target an
 - By default, a matching enchantment from the same activity replaces the previous matching enchantment on that item.
 - **Allow Enchantment Stacks** permits repeated enchantments from the same activity on one item.
 - **Maximum Enchanted Items** limits how many different items an activity can enchant at once. Its default is `1`, and clearing the field restores that default. Use `0` for no limit.
+
+### End Overtime with an action
+
+1. On the Active Effect’s Overtime change, open **End with an Action**. Choose **No Roll**, **Ability Check**, **Skill Check**, or **Saving Throw**.
+2. Choose who can take the action. A helper must be on the same scene, and an active GM resolves attempts to end another actor’s effect.
+3. If a roll is required, enter a DC or leave it blank to use the source activity’s DC. If BM5E cannot find the source DC, the active GM is prompted for one.
+4. Select the token taking the action. Click the affected token’s effect icon, **Take an Action to End Overtime** on an activity card, or **End Overtime (Action)** on a turn card. **Always show on token** can keep the icon visible even when the effect has no duration.
+
+A successful roll ends the effect. With **No Roll**, confirming the action ends it immediately. A failed roll leaves the effect in place. Record the action separately unless an integration tracks it.
+
+The `bm5e.overtimeEndAction` hook fires on the resolving client once per completed attempt, including failures. Its payload includes `attemptId`, `effect`, `actingActor`, `actingToken`, `targetActor`, `targetToken`, `user`, `roll`, and `success`. An action tracker can use the acting actor or token to record the action.
 
 ### Magical overtime activities
 

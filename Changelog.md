@@ -1,3 +1,29 @@
+## 14.612.1
+
+- **Hunter’s Mark and spell follow-ups**
+  - **Move Mark** is ready to use on *Hunter’s Mark* in **Items (BM5e)**. Move the mark from a creature at 0 HP and keep its remaining duration, spell level, and concentration. Use **Update from Compendium (BM5e)** to add this setup to an existing SRD 5.2 or 2024 Player’s Handbook copy.
+  - In the native D&D5e Effects tray, other spell follow-ups can also move or reapply an effect. Open the linked effect’s **Additional Settings** to choose what to keep and whether to remove the old effect.
+  - **Remember cast level (BM5e)** looks up your latest active cast on the target, so the follow-up can use that level without asking for another slot. **Bonus Mark Damage** uses this setting. For a follow-up that applies an effect, **Scale this follow-up using the original cast** can also reuse the cast’s scaling for its rolls.
+- **Triggers and areas**
+  - **Respond to Attack (BM5e)** lets an aura offer or use an Attack or Save against the attacker or the creature attacked. Link an activity with an enabled AC5e condition. Choose **Attack Rolled Near Aura Owner** to include misses, or **Attack Hits Near Aura Owner** for hits only.
+  - **d20 roll response** can reroll the die that counted or replace it with a fixed result, such as treating a natural 1 as a 10. It works on native D&D5e attacks, checks, and saves. You can limit which rolls qualify and assign a resource cost.
+  - Triggered **Self** activities, including **Cast** and **Forward** follow-ups, use the token that triggered them. Native **Self** emanations use that token as their center when its scene is open. Turn-based trigger cards and Overtime outcomes also use the correct token when an actor has several.
+  - With **Automatically target the other creature** enabled, **Actor Damages** and **Actor Heals** follow the recipient recorded by the damage tray, including on BM5E compact cards. With it off, follow-ups that target other creatures use your current targets.
+  - **Cast** and **Forward** responses that count as a reaction spend it when the linked activity succeeds. If you spend your reaction while the spell dialog is open, the cast is blocked.
+  - Ending concentration removes that cast’s region, even if you placed it later with **Area**. It also removes effects applied through the linked **In Range** follow-up’s Effects tray, such as Web’s Restrained effect. To remove those effects when a token leaves the area, enable **Remove applied effects when the target leaves**.
+  - In **Template Settings**, enable **Clean up expired regions** to follow a cast’s game-time, combat, or rest duration. **Confirm expired region deletion** asks the active GM first. Reusing a timed activity without concentration can refresh the previous area, replace it, or place another.
+  - **Save Succeeds** and **Save Fails** can link an **Apply Effect** response to the source’s concentration. Removing an effect application from the native tray keeps other casts separate and leaves expired effects removed.
+- **Overtime**
+  - **End with an Action** lets the affected creature or a helper stop an Overtime effect. Select the token taking the action, then click the effect icon on the Token or the chat card’s action button. An effect can end immediately or require a check or save. Record the action separately unless an integration tracks it.
+  - Out-of-combat Overtime damage can use the source’s damage rules, including **Ignore Resistance**. Transferred effects use the actor’s copy of the item when available. An Active Effect marked **Magical** makes its Overtime damage magical and lets antimagic suppress its triggers and ticks.
+- **Compendium updates**
+- If your world has the same spell imported from both the 2024 Player’s Handbook and SRD 5.2, a GM can update both sets of copies in one pass. In **Update Sourced Items (BM5e)**, select **Include matching PHB and SRD 5.2 copies**. Each copy keeps the compendium link it was imported with.
+  - Updating a sourced item keeps its D&D5e advancement selection or its link to a granting enchantment or BM5e effect. Updating a matching BM5e granting effect also keeps track of the items it has already granted.
+- **Compatibility fixes**
+  - **D&D5e 6.1.2:** enchantment cards keep the chosen profile, and contest cards keep their participants and checks.
+  - **Midi-QOL:** triggered **Self** attacks use the correct token for automatic hit checks. **On Region Creation** waits for concentration setup, and a failed **In Range** follow-up leaves the original concentration in place. Regions created with Midi-QOL can still run **In Range** after you disable it. Linked effects whose concentration ended without an active GM are cleaned up when a GM becomes active.
+  - **AC5e:** trigger conditions use consistent item and activity names and IDs. Damage linked to a single attack uses that attack’s recorded target AC. Conditions also use the recorded spell level, scaling, and saving throw ability when available. The editor explains when mastery, falling-damage modifiers, and proficiency are available. Use `itemType` for comparisons such as `itemType === "spell"`.
+
 ## 14.611.1
 
 * Trigger filters and setup
@@ -92,7 +118,7 @@
 - Resilience and Undead Fortitude now retain the system's saving throw title and identify the granting effect or feature.
 - Added a world toggle for template targeting. Defers to Midi-QOL only when its template targeting is enabled.
 - Damaged triggers can grant resistance to matching damage types for the triggering application, using normal damage calculation.
-- Added an Absorb Elements test Item with elemental resistance triggers and AC5E bonus damage to the compendium.
+- Added an Absorb Elements example item with elemental resistance triggers and AC5E bonus damage to the compendium.
 
 ## 14.606.5
 
@@ -101,7 +127,7 @@
 - **Self emanations:** Automatically attach to the caster unless Stationary (Range: Self). Added Re-Cast/Turn Off controls, concentration cleanup, and cleanup of matching Sequencer animations. Defers to Midi-QOL when active.
 - **In Range:** Trigger another activity on the same Item. On Creation groups eligible targets into one use; triggered spells retain their casting level.
 - **Movement triggers:** Added Token Moves Within, Region Moves Onto Token, and Region Moves Away From Token. All timings share each token's per-turn limit.
-- **Spirit Guardians:** Added a compendium test Item with casting, triggered saves, spell-level damage scaling, and Half Speed.
+- **Spirit Guardians:** Added a compendium example item with casting, triggered saves, spell-level damage scaling, and Half Speed.
 - **Compact cards:** Remain available when attack results are hidden, respecting the system's result visibility.
 - **Chat controls:** Fixed grouped activity-button labels and Save/Check highlighting after rolls.
 - **Personal settings:** Compact combined cards now follow each user across browsers, preserving existing client preferences on migration.
@@ -201,7 +227,7 @@
   - Added an **All / Hit / Miss** filter for outgoing attacks, evaluated per target. Existing triggers default to All; unknown outcomes do not match Hit or Miss.
   - Trigger offers, automatic selections, and incoming damage-reduction prompts skip activities whose configured resources are unavailable, without spending resources during the check. Actual use still validates consumption.
   - Added trigger roll data: `@bm5e.damageRolled.total` (before defenses), `@bm5e.damageIncoming.total` (before trigger reductions), `@bm5e.damageDealt.total` (after reductions), and `@bm5e.damageApplied.total` (actual HP + temporary HP lost). The first three also expose damage-type values, such as `@bm5e.damageIncoming.fire` and `@bm5e.damageDealt.necrotic`; `@bm5e.damageApplied.hpLost` and `@bm5e.damageApplied.tempHpLost` separate the applied losses. Damage context remains available on trigger and usage messages after reload. The README includes per-type formula examples.
-  - Added **Ghostly Command** to the Overtime Test Items compendium: a prompted reduction of half the incoming damage, rounded up, capped at 10. Requires Mutable Damage Calculation and filters for Weapon/Spell sources. Declining or lacking resources leaves damage unchanged; healing does not trigger it. Reaction costs and timing remain manual.
+  - Added **Ghostly Command** to the compendium of example items: a prompted reduction of half the incoming damage, rounded up, capped at 10. Requires Mutable Damage Calculation and filters for Weapon/Spell sources. Declining or lacking resources leaves damage unchanged; healing does not trigger it. Reaction costs and timing remain manual.
   - **Forced Movement** is available only with BAA5E active and requires an explicit forced-movement marker. Existing configurations remain disabled without BAA5E; ordinary movement cannot trigger this event on its own.
 - Enchantments
   - Checked recipients are processed sequentially with actor-labelled **Apply / Skip / Cancel Remaining** choices, including GM requests. Recipient counts and enchanted-item limits remain enforced; applied entries show Item (Actor).

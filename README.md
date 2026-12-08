@@ -2,7 +2,7 @@
 
 Automation and quality-of-life tools for Foundry VTT's D&D5e system: reusable chat cards, damage protections, condition controls, triggered activities, overtime effects and enchantments.
 
-- **Requires:** Foundry VTT 14.367+ (v14), D&D5e 6.1.0+ and libWrapper. Verified for Foundry 14.370 and D&D5e 6.1.1.
+- **Requires:** Foundry VTT 14.367+ (v14), D&D5e 6.1.0+ and libWrapper. Verified with Foundry 14.371 and D&D5e 6.1.2.
 - **Configuration details:** [Online reference](docs/REFERENCE.md). The in-game Documentation journal contains this compact guide.
 
 ## Installation and Support
@@ -94,6 +94,7 @@ Open **Game Settings > Module Settings > Bugbear's Mechanics for 5e**:
 - Choose an activity, timing and outcome: for example, an end-of-turn save that removes the effect on success.
 - Alternatively, set an item's activity activation type to **BM5E Overtime**.
 - Options include source DCs, outside-combat use, timed intervals and success/failure counters.
+- To let a creature stop the effect, configure **End with an Action**. Select the token taking the action, then click the effect icon or the action button in chat.
 
 [Overtime configuration](docs/REFERENCE.md#overtime-effects)
 
@@ -106,6 +107,14 @@ Open **Game Settings > Module Settings > Bugbear's Mechanics for 5e**:
 - Optional item materials provide additional enchantment restrictions.
 
 [Matching, limits and permissions](docs/REFERENCE.md#enchantments)
+
+## Moving and Reapplying Spell Effects
+
+- Try *Hunter’s Mark* in **Items (BM5e)**. Its **Move Mark** activity transfers the mark from a creature at 0 HP and keeps the original duration and spell level.
+- To set up another spell, link the same Active Effect to the original activity and its follow-up. On the follow-up, open **Effect → Applied Effects → Additional Settings** to choose what to keep and whether to remove the effect from the old target.
+- Use the native D&D5e Effects tray with Midi-QOL disabled. The new effect ends when the original concentration ends.
+
+[Move Effect setup and spell-level options](docs/REFERENCE.md#move-an-existing-effect)
 
 ## Updating Items from Compendiums
 
