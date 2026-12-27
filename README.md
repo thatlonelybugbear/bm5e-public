@@ -59,7 +59,9 @@ Open **Game Settings > Module Settings > Bugbear's Mechanics for 5e**:
 - The **BM5e Active Effect** sheet organizes attribute changes, applied statuses and rider items in the **Changes** tab.
 - Edit each status's display name, icon and icon visibility. **Separate** keeps the status after the effect is deleted; **Defining** suppresses the entire effect while the actor is immune to that status.
 - Drop items into **Rider Items** to grant them while the effect is active. They are hidden while it is inactive and removed when it is deleted.
-- With DAE, choose **BM5e + DAE Active Effect** in the effect's sheet configuration to combine both sheets' controls.
+- Enable **Use source roll data** on the granting effect to let its riders use the caster’s `@prof`, `@mod`, `@attributes.spell.dc`, `@spellLevel`, and `@scaling` or `@scaling.increase` in formulas. The cast’s scaling also applies to damage dice configured to scale.
+- **Dragon’s Breath** in **Items (BM5e)** uses the SRD 5.2 spell. Use **Update from Compendium (BM5e)** to add this setup to an existing SRD 5.2 or 2024 Player’s Handbook copy. Choose a damage type with the corresponding **Cast** activity and apply its effect from the chat card. The recipient’s **Exhale** activity uses the caster’s save DC and slot level until the effect ends.
+- With a compatible version of DAE active, **BM5e + DAE Active Effect** is the default and includes both modules’ controls. Saved world and per-effect sheet selections take precedence.
 
 [Active Effect sheet options](docs/REFERENCE.md#active-effect-sheet)
 

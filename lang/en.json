@@ -5,6 +5,21 @@
 		}
 	},
 	"BM5E": {
+		"MidiCompatibility": {
+			"Unavailable": "Unavailable while Midi-QOL is active.",
+			"UnavailableOption": "{label} (unavailable with Midi-QOL)",
+			"Trigger": "This trigger is inactive while Midi-QOL is enabled. Choose a different event to change the activity’s trigger.",
+			"Aura": "Midi-QOL workflow attacks do not activate this aura response.",
+			"AttackOutcome": "For Midi-QOL workflow attacks, this trigger runs only when Attack Outcome is set to All."
+		},
+		"AutoApplyEffects": {
+			"Setting": "Auto-apply effects",
+			"SettingHint": "Apply eligible effects to owned actors after any required rolls. The GM reviews other targets in the native Effects tray. Activities with Choose Effects enabled open the tray for manual selection.",
+			"ChooseSetting": "Choose Effects",
+			"ChooseHint": "Open the native Effects tray to choose which effects to apply. Clear this option to apply all eligible effects to owned actors when the GM enables Auto-apply effects.",
+			"SelectAll": "Select All",
+			"ReviewHint": "Review the effects, select the targets, then click Apply."
+		},
     "RegionDuration": {
       "Cleanup": "Clean up expired regions",
       "CleanupHint": "Have the active GM clean up activity regions when their in-game duration ends.",
@@ -35,6 +50,8 @@
 				"activeModulesOnly": "Preserve Active Effect world + enabled module flags"
 			},
 			"Summary": "Compendium update: {updated} updated, {skipped} skipped, {failed} failed.",
+			"CleanupFailed": "The item was updated, but obsolete cached spells could not be removed. See the console for details.",
+			"CleanupSummary": "Could not remove obsolete cached spells for {count} updated item(s). See the console for details.",
 			"Confirm": "<p>Update <strong>{name}</strong> from its source compendium? Local customizations are replaced unless selected below. Item identity and character state are retained.</p>",
 			"Unavailable": "The source compendium item is unavailable or has a different item type.",
 			"Failed": "Could not update the item from its source compendium. See the console for details."
@@ -59,10 +76,12 @@
 			"StatusIconHint": "Inherit uses the system status's icon visibility. These settings apply only to this effect's status. The parent effect's icon is configured separately.",
 			"DeleteStatus": "Remove Status",
 			"RiderItems": "Rider Items",
-			"RiderItemsHint": "Drop items or enter their UUIDs to grant them when this effect applies to an actor. Granted items are hidden while the effect is inactive and removed when it is deleted."
+			"RiderItemsHint": "Drop items or enter their UUIDs to grant them when this effect applies to an actor. Granted items are hidden while the effect is inactive and removed when it is deleted.",
+			"RiderRetainSource": "Use source roll data",
+			"RiderRetainSourceHint": "Rider formulas can use the source’s @prof, @mod, @attributes.spell.dc, @spellLevel, and @scaling.increase. Damage dice scaling also uses the original cast."
 		},
 		"Contest": {
-			"Title": "Contested Check",
+			"Title": "Contested Check (BM5e)",
 			"Hint": "Request checks from two creatures and apply configured effects to the loser.",
 			"Initiator": "Initiator check",
 			"Opponent": "Opponent check",
@@ -82,8 +101,11 @@
 			"Pending": "This participant already has a check in progress.",
 			"Changed": "The contest results changed during effect application. Check the results and any recorded effects before continuing.",
 			"Winner": "{name} wins the contest.",
+			"WinningRoll": "Winning contest roll",
 			"Tie": "The contest is tied; neither creature loses.",
-			"Waiting": "Waiting for both visible check results.",
+			"Waiting": "Waiting for both checks.",
+			"BothRolled": "Both checks rolled.",
+			"HiddenResult": "Hidden check result",
 			"ApplyLoser": "Apply effects to loser",
 			"RemoveEffects": "Remove applied contest effects",
 			"EffectsHint": "Configured effects are offered for manual application to the loser after both checks resolve.",
@@ -194,7 +216,7 @@
 			"Hint": "Open BM5E documentation, issue tracker, and support links.",
 			"Title": "Resources & Support",
 			"GitHubMessage": "GitHub links",
-			"DiscordMessage": "Community",
+			"DiscordMessage": "Enter the Den",
 			"SupportMessage": "Toss a Coin to your Bugbear"
 		},
 		"BugbearsMechanics": "Bugbear's Mechanics",
@@ -255,6 +277,8 @@
 			}
 		},
 		"DamageApplication": {
+			"AutoApply": "Auto-apply damage to owned targets",
+			"AutoApplyHint": "Automatically apply native attack and save damage to targets the card author can damage. Requires Deselect effect targets by roll outcome. Players also need Allow Player Damage Tray enabled.",
 			"ArcaneWardNote": "Arcane Ward absorbed {absorbed} damage. Damage applied: {applied}. Ward HP: {remaining}/{maximum}.",
 			"ArcaneWardPreview": "Arcane Ward would absorb {absorbed} damage. Remaining damage: {applied}. Ward HP afterward: {remaining}/{maximum}.",
 			"Enabled": {
@@ -264,6 +288,7 @@
 			"Applied": "Applied",
 			"ApplyAgain": "Apply again",
 			"AppliedActions": "Applied: Apply again / Restore",
+			"RollChanged": "The damage roll changed or is being altered. Check the roll before applying it again.",
 			"Restore": "Restore",
 			"Restored": "Restored"
 		},
@@ -332,7 +357,26 @@
 			"MovementAmountHint": "Completed movement distance in scene units, including all segments.",
 			"CountsAsReaction": "Counts as a reaction",
 			"CountsAsReactionHint": "Using this triggered activity spends the actor's reaction in combat and requires an unused reaction. Disable for responses that do not cost a reaction.",
-			"TempHPAndStatuses": "Temporary HP and statuses",
+			"Statuses": "Statuses",
+			"DamageRoll": "Damage or Healing Rolled",
+			"AlterTriggeringRoll": "Alter Triggering Roll",
+			"AlterRollHint": "Offer an alteration after the activity is used, or after its initiator wins a contest.",
+			"AlterRollMode": "Roll alteration",
+			"AlterRollCount": "Additional d20s",
+			"AlterRollPart": "Damage or healing roll number",
+			"AlterRollBonus": "Bonus formula",
+			"AlterRollInvalid": "Choose a valid roll alteration and enter its dice count or bonus formula.",
+			"AlterRollUnavailable": "The triggering roll is no longer available to alter.",
+			"ApproveAlterRoll": "{user} used {response} and requests permission to change a roll by {roller}. Allow the change?",
+			"AlterRollCriticalDamage": "This change would alter the attack’s critical status. Delete its unapplied damage card before trying again.",
+			"AlterRollModes": {
+				"advantage": "Reroll with Advantage",
+				"disadvantage": "Reroll with Disadvantage",
+				"keepHigh": "Roll additional d20s and keep highest",
+				"keepLow": "Roll additional d20s and keep lowest",
+				"rerollBonus": "Reroll with a bonus",
+				"addBonus": "Add a bonus to the roll"
+			},
 			"Falls": "Actor Falls",
 			"FallsHint": "Responds to damage marked as falling damage, after landing damage has been rolled. Enable incoming damage reduction, resistance or immunity to respond before HP changes; this requires Mutable Damage Calculation. Without either behavior, the response follows damage application. Falling status alone does not trigger it.",
 			"ActorState": "Actor state",
@@ -374,12 +418,14 @@
 			"Attacked": "Is Attacked",
 			"IsAboutToBeHit": "Is About to Be Hit",
 			"AttackACBonus": "AC bonus for this attack",
-			"AttackACBonusHint": "A nonnegative number or deterministic formula using this activity's roll data. Minimum AC increase for the triggering attack. The cast's applicable effects are applied automatically; any resulting AC increase counts toward this bonus instead of stacking with it. Set 0 to use only the effects' AC increase.",
-			"AttackACBonusInvalid": "The attack reaction's AC bonus must be a nonnegative deterministic number or formula.",
+			"AttackACBonusHint": "A fixed bonus or a roll formula using this activity's roll data, including scale dice. Dice roll once when the reaction is spent. The minimum AC increase for the triggering attack is the bonus, with rolled totals below 0 treated as 0. Any AC increase from the cast's effects counts toward the bonus. Set 0 to use only the effects' AC increase.",
+			"AttackACBonusInvalid": "Enter a valid roll formula or a nonnegative fixed AC bonus.",
 			"AttackReactionHint": "Eligible hits offer a response button on the attack card. Counts as a reaction controls reaction availability and use. Casting uses normal resources and automatically applies that cast's configured effects to the defender. The optional AC Bonus behaviour supplies a minimum increase; when disabled, only AC gained from the applied effects is counted. The attack's recorded AC is then updated without counting the same AC increase twice. React before applying damage; existing HP loss is not reversed. Native D&D5e attack cards only.",
 			"OfferInChat": "Show in chat",
 			"OfferInChatHint": "Shows a reaction button on eligible attack messages. Using this button applies the reaction and updates the recorded attack result. When disabled, eligible reactions appear in a separate turn-style chat message instead. Using either chat offer updates the recorded attack result. Using the activity from the actor sheet does not.",
 			"AttackReactionAction": "{actor}: use {activity} (AC bonus: {bonus})",
+			"AttackReactionRolledBonus": "{activity} (+{bonus} AC)",
+			"AttackReactionBonusRoll": "AC bonus roll: {formula} = {total}",
 			"AbilityRolls": "Ability Rolls",
 			"SaveRoll": "Roll Save",
 			"RollTypes": "Roll Types",
@@ -625,10 +671,14 @@
 			"Ask": "Ask before changing the result",
 			"PromptReroll": "Use {activity} to reroll {actor}’s d20?",
 			"PromptReplace": "Use {activity} to replace {actor}’s d20 result with {replacement}?",
-			"Invalid": "Choose at least one roll type and enter a threshold. For a fixed replacement, enter a face from 1 to 20.",
+			"PromptForceSuccess": "Use {activity} to make {actor} succeed on this saving throw?",
+			"PromptForceFailure": "Use {activity} to make {actor} fail this saving throw?",
+			"Invalid": "Choose at least one roll type. If you enter a threshold, use a number. For a fixed replacement, enter a face from 1 to 20.",
 			"Mode": "Response",
 			"replace": "Replace the d20 result",
-			"reroll": "Reroll the d20"
+			"reroll": "Reroll the d20",
+			"forceSuccess": "Force Success on a saving throw",
+			"forceFailure": "Force Failure on a saving throw"
 		},
 		"MoveEffect": {
 			"Title": "Move Effect",
