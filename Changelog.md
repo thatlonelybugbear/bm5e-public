@@ -1,3 +1,7 @@
+## 14.612.2.1
+
+- Fixed an invisible button in **Activation > Time** that could open the **BM5e Activation Triggers** editor with another activity cost selected. The button now appears and works only when the cost is set to **Triggers**.
+
 ## 14.612.2
 
 - **Roll responses and contests**
