@@ -5,6 +5,21 @@
     	}
   	},
 	"BM5E": {
+    	"MidiCompatibility": {
+      		"Unavailable": "Indisponível enquanto o Midi-QOL estiver ativo.",
+      		"UnavailableOption": "{label} (indisponível com Midi-QOL)",
+      		"Trigger": "Este gatilho fica inativo enquanto o Midi-QOL estiver habilitado. Escolha um evento diferente para alterar o gatilho da atividade.",
+      		"Aura": "Ataques realizados via Workflow do Midi-QOL não ativam esta resposta de aura.",
+      		"AttackOutcome": "Para ataques no Workflow do Midi-QOL, este gatilho é executado apenas quando o Resultado do Ataque estiver definido como Todos."
+    	},
+    	"AutoApplyEffects": {
+      		"Setting": "Auto-Aplicar Efeitos",
+      		"SettingHint": "Aplique os efeitos elegíveis aos seus atores após quaisquer rolagens necessárias. O Mestre analisa outros alvos na bandeja de Efeitos. Atividades com Escolher Efeitos habilitada abrem essa bandeja para seleção manual.",
+      		"ChooseSetting": "Escolher Efeitos",
+      		"ChooseHint": "Abra a bandeja de Efeitos para escolher quais efeitos aplicar. Desmarque esta opção para aplicar todos os efeitos elegíveis aos atores com donos, caso o Mestre ative Auto-Aplicar Efeitos.",
+      		"SelectAll": "Selecionar Tudo",
+     		"ReviewHint": "Analise os efeitos, selecione os alvos e, em seguida, clique em Aplicar."
+    	},
     	"RegionDuration": {
       		"Cleanup": "Remover Regiões Expiradas",
       		"CleanupHint": "O Mestre ativo remove as regiões das atividades quando a duração delas termina em jogo.",
@@ -35,6 +50,8 @@
 				"activeModulesOnly": "Preservar Flags de Efeitos Ativos do Mundo e de Módulos Ativos"
 			},
 			"Summary": "Atualização do Compêndio: {updated} atualizados, {skipped} ignorados e {failed} com falha.",
+			"CleanupFailed": "O item foi atualizado, mas magias obsoletas armazenadas em cache não puderam ser removidas. Consulte o console para mais detalhes.",
+      		"CleanupSummary": "Não foi possível remover magias obsoletas em cache para {count} item(ns) atualizado(s). Consulte o console para mais detalhes.",
 			"Confirm": "<p>Atualizar <strong>{name}</strong> a partir de seu compêndio de origem? As personalizações locais serão substituídas, exceto as selecionadas abaixo. A identidade do item e o estado do personagem serão preservados.</p>",
 			"Unavailable": "O item de origem no compêndio está indisponível ou é de um tipo diferente.",
 			"Failed": "Não foi possível atualizar o item a partir do compêndio de origem. Consulte o console para mais detalhes."
@@ -59,10 +76,12 @@
 			"StatusIconHint": "Ao herdar, o ícone segue a configuração de visibilidade da condição do sistema. Estas opções se aplicam apenas a condição deste efeito. O ícone do efeito principal é configurado separadamente.",
 			"DeleteStatus": "Remover Condição",
 			"RiderItems": "Itens Vinculados",
-			"RiderItemsHint": "Arraste itens para cá ou insira seus UUIDs para concedê-los ao ator quando este efeito for aplicado. Os itens concedidos ficam ocultos enquanto o efeito estiver inativo e são removidos quando ele é excluído."
+			"RiderItemsHint": "Arraste itens para cá ou insira seus UUIDs para concedê-los ao ator quando este efeito for aplicado. Os itens concedidos ficam ocultos enquanto o efeito estiver inativo e são removidos quando ele é excluído.",
+			"RiderRetainSource": "Usar Dados de Rolagem da Origem",
+      		"RiderRetainSourceHint": "Fórmulas vinculadas podem utilizar @prof, @mod, @attributes.spell.dc, @spellLevel e @scaling.increase da origem. O escalonamento dos dados de dano também utiliza o lançamento original."
 		},
 		"Contest": {
-			"Title": "Teste Resistido",
+			"Title": "Teste Resistido (BM5e)",
 			"Hint": "Solicita testes de duas criaturas e aplica os efeitos configurados ao perdedor.",
 			"Initiator": "Teste do Contestador",
 			"Opponent": "Teste do Contestado",
@@ -82,8 +101,11 @@
 			"Pending": "Este participante já tem um teste em andamento.",
 			"Changed": "Os resultados da disputa mudaram durante a aplicação dos efeitos. Confira os resultados e os efeitos registrados antes de continuar.",
 			"Winner": "{name} venceu a disputa.",
+			"WinningRoll": "Rolagem vencedora da disputa",
 			"Tie": "A disputa empatou e nenhuma das criaturas perdeu.",
-			"Waiting": "Aguardando os resultados visíveis dos dois testes.",
+			"Waiting": "Aguardando os dois testes.",
+			"BothRolled": "Ambos os testes foram rolados.",
+      		"HiddenResult": "Resultado oculto do teste",
 			"ApplyLoser": "Aplicar Efeitos ao Perdedor",
 			"RemoveEffects": "Remover Efeitos Aplicados na Disputa",
 			"EffectsHint": "Após a resolução dos dois testes, os efeitos configurados ficam disponíveis para aplicação manual ao perdedor.",
@@ -194,7 +216,7 @@
 			"Hint": "Abrir a documentação, o rastreador de problemas e os links de suporte do BM5E.",
 			"Title": "Recursos & Suporte",
 			"GitHubMessage": "Links do GitHub",
-			"DiscordMessage": "Comunidade",
+			"DiscordMessage": "Entre na Toca",
 			"SupportMessage": "Dê um Trocado pro seu Bugbear"			
 		},
 		"BugbearsMechanics": "Bugbear's Mechanics",
@@ -255,6 +277,8 @@
 			}
     	},
     	"DamageApplication": {
+			"AutoApply": "Auto-Aplicar Dano a Alvos com Dono",
+      		"AutoApplyHint": "Aplica automaticamente o dano de ataque e salvaguarda nativos aos alvos que o autor do cartão pode causar dano. Requer a opção Desmarcar Alvos de Efeitos por Resultado de Rolagem. Os jogadores também precisam ter a opção Permitir Aplicação de Dano por Jogadores ativada.",
 			"ArcaneWardNote": "Arcane Ward absorveu {absorbed} de dano. Dano aplicado: {applied}. PV da Proteção: {remaining}/{maximum}.",
 			"ArcaneWardPreview": "Arcane Ward absorveria {absorbed} de dano. Dano restante: {applied}. PV da Proteção após a absorção: {remaining}/{maximum}.",
       		"Enabled": {
@@ -264,6 +288,7 @@
       		"Applied": "Aplicado",
 			"ApplyAgain": "Aplicar Novamente",
 			"AppliedActions": "Aplicado: Aplicar Novamente/Restaurar",
+			"RollChanged": "A rolagem de dano mudou ou está sendo alterada. Verifique a rolagem antes de aplicá-la novamente.",
       		"Restore": "Restaurar",
       		"Restored": "Restaurado"
     	},
@@ -332,7 +357,26 @@
 			"MovementAmountHint": "Distância percorrida em unidades da cena, incluindo todos os segmentos.",
 			"CountsAsReaction": "Conta como Reação",
 			"CountsAsReactionHint": "Usar esta atividade acionada consome a reação do ator em combate e exige que ele tenha uma reação disponível. Desative para respostas que não custam uma reação.",
-			"TempHPAndStatuses": "PV Temporário e Condições",
+			"Statuses": "Status",
+      		"DamageRoll": "Dano ou Cura Roladas",
+     		"AlterTriggeringRoll": "Alterar Rolagem de Gatilho",
+      		"AlterRollHint": "Ofereça uma alteração após a atividade ser usada, ou após o seu iniciador vencer a disputa.",
+      		"AlterRollMode": "Alteração da Rolagem",
+      		"AlterRollCount": "d20s Adicionais",
+      		"AlterRollPart": "Valor da Rolagem de Dano ou Cura",
+      		"AlterRollBonus": "Fórmula de Bônus",
+      		"AlterRollInvalid": "Escolha uma alteração de rolagem válida e insira a quantidade de dados ou a fórmula de bônus.",
+      		"AlterRollUnavailable": "A rolagem acionada não está mais disponível para ser alterada.",
+      		"ApproveAlterRoll": "{user} usou {response} e solicita permissão para mudar uma rolagem feita por {roller}. Permitir a alteração?",
+      		"AlterRollCriticalDamage": "Essa mudança modificaria o status crítico do ataque. Remova o cartão de dano não aplicado antes de tentar novamente.",
+      		"AlterRollModes": {
+        		"advantage": "Re-rolar com Vantagem",
+        		"disadvantage": "Re-rolar com Desvantagem",
+        		"keepHigh": "Rolar d20s Adicionais e Ficar com Maior",
+        		"keepLow": "Rolar d20s Adicionais e Ficar com Menor",
+        		"rerollBonus": "Re-rolar com Bônus",
+        		"addBonus": "Adicionar Bônus à Rolagem"
+      		},
 			"Falls": "Queda do Ator",
 			"FallsHint": "Responde a danos marcados como dano de queda após a rolagem do dano de impacto. Ative a redução de dano sofrido, resistência ou imunidade para responder antes que o PV seja alterado. Isso exige o Cálculo de Dano Mutável. Sem nenhuma dessas opções, a resposta ocorre após a aplicação do dano. O status de queda por si só não aciona a resposta.",
 			"ActorState": "Estado do Ator",
@@ -374,12 +418,14 @@
 			"Attacked": "Atacado",
 			"IsAboutToBeHit": "Prestes a Ser Atingido",
 			"AttackACBonus": "Bônus de CA para Este Ataque",
-			"AttackACBonusHint": "Um número não negativo ou uma fórmula determinística que utiliza os dados de rolagem desta atividade. Define o aumento mínimo de CA para o ataque que acionou a reação. Os efeitos aplicáveis da conjuração são aplicados automaticamente. Qualquer aumento de CA resultante conta para atingir esse bônus, sem se acumular com ele. Defina como 0 para usar apenas o aumento de CA dos efeitos.",
-			"AttackACBonusInvalid": "O bônus de CA da reação ao ataque deve ser um número não negativo ou uma fórmula determinística com resultado não negativo.",
+			"AttackACBonusHint": "Um bônus fixo ou uma fórmula de rolagem que utiliza os dados de rolagem desta atividade, incluindo dados de escala. Os dados são rolados uma única vez no momento em que a reação é utilizada. O aumento mínimo na CA contra o ataque que desencadeou a reação corresponde a esse bônus; resultados totais abaixo de 0 são considerados como 0. Qualquer aumento na CA proveniente dos efeitos da ação conta para esse bônus. Defina como 0 caso deseje utilizar apenas o aumento na CA fornecido pelos efeitos.",
+			"AttackACBonusInvalid": "Insira uma fórmula de rolagem válida ou um bônus fixo de CA não negativo.",
 			"AttackReactionHint": "Acertos elegíveis oferecem um botão de resposta no cartão de ataque. A opção Conta como Reação controla a disponibilidade e o uso da reação. A conjuração utiliza os recursos normais e aplica automaticamente ao defensor os efeitos configurados para aquela conjuração. A opção Bônus de CA fornece um aumento mínimo. Quando desativada, apenas a CA obtida pelos efeitos aplicados é contabilizada. A CA registrada no ataque é então atualizada sem contabilizar o mesmo aumento de CA duas vezes. Reaja antes de aplicar o dano, pois os PV já perdido não são recuperados. Disponível apenas para cartões de ataque nativos do D&D 5e.",
 			"OfferInChat": "Exibir no Chat",
 			"OfferInChatHint": "Exibe um botão de reação nas mensagens de ataques elegíveis. Usar esse botão aplica a reação e atualiza o resultado registrado do ataque. Quando desativado, as reações elegíveis aparecem em uma mensagem de chat separada, no mesmo formato das mensagens de turno. Usar qualquer uma dessas opções no chat atualiza o resultado registrado do ataque. Usar a atividade pela ficha do ator não atualiza esse resultado.",
 			"AttackReactionAction": "{actor}: usar {activity} (Bônus de CA: {bonus})",
+			"AttackReactionRolledBonus": "{activity} (+{bonus} CA)",
+      		"AttackReactionBonusRoll": "Rolagem de Bônus de CA: {formula} = {total}",
 			"AbilityRolls": "Rolagens de Atributo",
 			"SaveRoll": "Rolar Salvaguarda",
 			"RollTypes": "Tipos de Rolagem",
@@ -625,10 +671,14 @@
 			"Ask": "Perguntar Antes de Alterar o Resultado",
 			"PromptReroll": "Usar {activity} para rolar novamente o d20 de {actor}?",
 			"PromptReplace": "Usar {activity} para substituir o resultado do d20 de {actor} por {replacement}?",
-			"Invalid": "Escolha pelo menos um tipo de rolagem e insira um limite. Para uma substituição fixa, insira uma face de 1 a 20.",
+			"PromptForceSuccess": "Usar {activity} para fazer com que {actor} tenha um sucesso nesta salvaguarda?",
+      		"PromptForceFailure": "Usar {activity} para fazer com que {actor} tenha uma falha nesta salvaguarda?",
+			"Invalid": "Escolha pelo menos um tipo de rolagem. Se definir um limite, utilize um número. Para uma substituição por um valor fixo, insira um resultado de 1 a 20.",
 			"Mode": "Resposta",
 			"replace": "Substituir o Resultado do d20",
-			"reroll": "Rolar Novamente o d20"
+			"reroll": "Rolar Novamente o d20",
+			"forceSuccess": "Forçar Sucesso em Uma Salvaguarda",
+      		"forceFailure": "Forçar Falha em Uma Salvaguarda"
 		},
 		"MoveEffect": {
 			"Title": "Mover Efeito",
