@@ -1,6 +1,7 @@
 ## 14.612.2.2
 
 - Fixed an error when saving changes in **Edit Status**, including updates to the status image URL.
+- Updated pt_BR translation by [Kharmans](<https://github.com/Kharmans>)
 
 ## 14.612.2.1
 
